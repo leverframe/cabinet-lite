@@ -15,12 +15,12 @@ The roster files use the same shape as
 {
   "agents": [
     {
-      "name": "worker-a",
+      "name": "workerA",
       "role": "repo janitor",
       "tier": "worker",
       "model": "glm-5.3-flash",
       "port": 10000,
-      "host": "host-a",
+      "host": "hostA",
       "token": "<gateway token>"
     }
   ]
@@ -45,10 +45,10 @@ The roster files use the same shape as
 {
   "agents": [
     {
-      "name": "pm-a",
+      "name": "pmA",
       "role": "PM",
       "model": "gemini-flash",
-      "host": "host-a",
+      "host": "hostA",
       "ssh_user": "newell",
       "binary": "hermes"
     }
@@ -79,7 +79,7 @@ data, not a code branch. Generic entries poll exactly like OpenClaw entries
     {
       "name": "khoj",
       "role": "search",
-      "host": "host-a",
+      "host": "hostA",
       "port": 18080,
       "runtime": "khoj",
       "healthPath": "/status"
@@ -87,7 +87,7 @@ data, not a code branch. Generic entries poll exactly like OpenClaw entries
     {
       "name": "otel-gw",
       "role": "collector",
-      "host": "host-a",
+      "host": "hostA",
       "port": 14317,
       "healthPath": "/api/status"
     }
