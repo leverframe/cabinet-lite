@@ -34,7 +34,7 @@ function buildFixture(): Fixture {
     path.join(rosterDir, "hermes.json"),
     JSON.stringify({
       agents: [
-        { name: "miranda", role: "pm", host: "userve1c", ssh_user: "secret-ssh-user", binary: "/usr/local/bin/hermes" },
+        { name: "pm-a", role: "pm", host: "host-a", ssh_user: "secret-ssh-user", binary: "/usr/local/bin/hermes" },
       ],
     }),
   );
@@ -117,7 +117,7 @@ test("server serves snapshot, ui, SSE stream, and 404s unknown paths", async (t)
   assert.deepEqual(snap.roster.openclaw, [
     { name: "ada", role: "ops", tier: "worker", port: GW_PORT, host: "127.0.0.1" },
   ]);
-  assert.deepEqual(snap.hermes, { miranda: "ssh" });
+  assert.deepEqual(snap.hermes, { pm-a: "ssh" });
   assert.equal(snap.plates.needs_you.tasks[0].id, 1);
   assert.equal(snap.plates.fleet_health.healthy, 18);
   assert.ok(Array.isArray(snap.feed));
