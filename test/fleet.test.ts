@@ -25,7 +25,7 @@ test("loadRosters reads agents + hermes and strips secrets on snapshot", () => {
     },
     "hermes.json": {
       agents: [
-        { name: "miranda", role: "pm", host: "userve1c", ssh_user: "newell", binary: "/usr/local/bin/hermes" },
+        { name: "pmA", role: "pm", host: "hostA", ssh_user: "newell", binary: "/usr/local/bin/hermes" },
       ],
     },
   });
@@ -97,7 +97,7 @@ test("createFleet seeds cache, fires on up-down transition, hermes stays static"
     },
     "hermes.json": {
       agents: [
-        { name: "miranda", role: "pm", host: "userve1c", ssh_user: "newell", binary: "hermes" },
+        { name: "pmA", role: "pm", host: "hostA", ssh_user: "newell", binary: "hermes" },
       ],
     },
   });
@@ -120,7 +120,7 @@ test("createFleet seeds cache, fires on up-down transition, hermes stays static"
   }
   assert.ok(seeded, "fleet failed to seed health cache for ada within 2s");
   assert.deepEqual(fleet.healthCache().get("ada"), { ok: true, status: "live" });
-  assert.deepEqual(fleet.hermesStatus(), new Map([["miranda", "ssh"]]));
+  assert.deepEqual(fleet.hermesStatus(), new Map([["pmA", "ssh"]]));
   assert.equal(transitions.length, 0);
 
   // gateway dies -> next poll flips ok->error and fires transition
@@ -136,7 +136,7 @@ test("generic roster loads via third path, strips optional token, snapshot key p
   const dir = tmpRoster({
     "generic.json": {
       agents: [
-        { name: "khoj", role: "search", port: 18080, host: "userve1c", runtime: "khoj", healthPath: "/status" },
+        { name: "khoj", role: "search", port: 18080, host: "hostA", runtime: "khoj", healthPath: "/status" },
         { name: "gw", role: "gateway", port: 18999, host: "127.0.0.1", token: "generic-secret" },
       ],
     },
@@ -208,7 +208,7 @@ test("runtimeLabel defaults by roster kind and honors explicit override", () => 
   assert.equal(runtimeLabel(agent), "openclaw");
   const labeled = { ...agent, runtime: "khoj" };
   assert.equal(runtimeLabel(labeled), "khoj");
-  const hermes = { name: "miranda", role: "pm", host: "h", ssh_user: "u", binary: "hermes" };
+  const hermes = { name: "pmA", role: "pm", host: "h", ssh_user: "u", binary: "hermes" };
   assert.equal(runtimeLabel(hermes), "hermes");
   const hermesLabeled = { ...hermes, runtime: "static" };
   assert.equal(runtimeLabel(hermesLabeled), "static");
